@@ -200,17 +200,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#0B0B0E] text-[#F5F3EF] selection:bg-amber-500/30">
+    <div className="min-h-screen bg-[#0B0B0E] text-[#F5F3EF] selection:bg-sky-500/30">
       {/* Top Promo Banner */}
-      <div className="bg-gradient-to-r from-amber-500/15 via-amber-400/20 to-amber-500/15 border-b border-amber-500/20 px-4 py-2 text-center text-xs sm:text-sm text-amber-200 flex items-center justify-center gap-2 flex-wrap">
-        <span className="inline-flex items-center gap-1 font-semibold text-amber-300">
+      <div className="bg-gradient-to-r from-sky-500/15 via-sky-400/20 to-sky-500/15 border-b border-sky-500/20 px-4 py-2 text-center text-xs sm:text-sm text-sky-200 flex items-center justify-center gap-2 flex-wrap">
+        <span className="inline-flex items-center gap-1 font-semibold text-sky-300">
           <Sparkles className="w-3.5 h-3.5" /> AWS CloudFront Edge Hosted
         </span>
         <span>•</span>
         <span>Save ~35% on Annual Studio Plans — 7-day Max trial, then Free forever.</span>
         <button
           onClick={() => onOpenApp('overview')}
-          className="underline font-semibold text-white hover:text-amber-300 ml-1 cursor-pointer"
+          className="underline font-semibold text-white hover:text-sky-300 ml-1 cursor-pointer"
         >
           Launch Live Studio CRM →
         </button>
@@ -220,12 +220,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#0B0B0E]/85 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <a href="#top" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-sky-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
               <Camera className="w-5 h-5 text-black stroke-[2.2]" />
             </div>
             <div className="flex items-baseline gap-1.5">
               <span className="font-bold text-lg tracking-tight text-white">lenspod</span>
-              <span className="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-white/10 text-amber-300 font-semibold">
+              <span className="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-semibold">
                 Studio OS
               </span>
             </div>
@@ -262,13 +262,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </button>
             <button
               onClick={() => onOpenPortal('proj-201')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 transition cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 transition cursor-pointer"
             >
               Client Portal Demo
             </button>
             <button
               onClick={() => onOpenApp('overview')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-400 to-amber-500 text-black hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-500/20 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-sky-400 to-sky-500 text-black hover:from-sky-300 hover:to-sky-400 shadow-lg shadow-sky-500/20 transition cursor-pointer"
             >
               Start free <ArrowRight className="w-4 h-4" />
             </button>
@@ -278,17 +278,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* Hero Section */}
       <section id="top" className="relative pt-14 pb-20 overflow-hidden">
-        <div className=" -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-amber-500/10 blur-[130px] pointer-events-none rounded-full absolute" />
+        <div className=" -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-sky-500/10 blur-[130px] pointer-events-none rounded-full absolute" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-amber-300 mb-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-sky-300 mb-6">
               <Sparkles className="w-3.5 h-3.5" /> Built for wedding photography studios
             </div>
 
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight leading-[1.06] text-white mb-6">
               Run your whole wedding photography studio from{' '}
-              <span className="italic text-amber-300">one place.</span>
+              <span className="italic text-sky-300">one place.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto mb-8">
@@ -300,7 +300,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-6">
               <button
                 onClick={() => onOpenApp('overview')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-base font-semibold bg-gradient-to-r from-amber-400 to-amber-500 text-black hover:from-amber-300 hover:to-amber-400 shadow-xl shadow-amber-500/25 transition cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-base font-semibold bg-gradient-to-r from-sky-400 to-sky-500 text-black hover:from-sky-300 hover:to-sky-400 shadow-xl shadow-sky-500/25 transition cursor-pointer"
               >
                 Start free — Open Studio CRM <ArrowRight className="w-4 h-4" />
               </button>
@@ -308,7 +308,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={() => onOpenPortal('proj-203')}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-medium bg-white/5 hover:bg-white/10 border border-white/15 text-white transition cursor-pointer"
               >
-                <Play className="w-4 h-4 text-amber-400 fill-amber-400" /> Try Client OTP Contract Portal
+                <Play className="w-4 h-4 text-sky-400 fill-sky-400" /> Try Client OTP Contract Portal
               </button>
             </div>
 
@@ -333,7 +333,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => setHeroView('owner')}
                   className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
                     heroView === 'owner'
-                      ? 'bg-amber-400 text-black font-semibold shadow'
+                      ? 'bg-sky-400 text-black font-semibold shadow'
                       : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -343,7 +343,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => setHeroView('client')}
                   className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
                     heroView === 'client'
-                      ? 'bg-amber-400 text-black font-semibold shadow'
+                      ? 'bg-sky-400 text-black font-semibold shadow'
                       : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -353,7 +353,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => setHeroView('team')}
                   className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
                     heroView === 'team'
-                      ? 'bg-amber-400 text-black font-semibold shadow'
+                      ? 'bg-sky-400 text-black font-semibold shadow'
                       : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -367,7 +367,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="px-4 py-3 bg-[#181920] border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-                  <span className="w-3 h-3 rounded-full bg-amber-500/80" />
+                  <span className="w-3 h-3 rounded-full bg-sky-500/80" />
                   <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
                 </div>
                 <div className="px-4 py-1 rounded-md bg-black/40 border border-white/10 text-xs text-zinc-400 font-mono">
@@ -379,7 +379,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() =>
                     heroView === 'client' ? onOpenPortal('proj-201') : onOpenApp('overview')
                   }
-                  className="text-xs text-amber-300 hover:text-amber-200 font-medium flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-sky-300 hover:text-sky-200 font-medium flex items-center gap-1 cursor-pointer"
                 >
                   Interact full screen <ExternalLink className="w-3.5 h-3.5" />
                 </button>
@@ -396,7 +396,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         <span className="text-emerald-400 font-medium">
                           Collected: {formatINR(400000)}
                         </span>
-                        <span className="text-amber-300">Pending: {formatINR(790000)}</span>
+                        <span className="text-sky-300">Pending: {formatINR(790000)}</span>
                       </div>
                     </div>
 
@@ -405,7 +405,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
                           Recent Leads Inbox
                         </span>
-                        <span className="px-2 py-0.5 text-[11px] rounded-full bg-amber-500/20 text-amber-300 font-medium">
+                        <span className="px-2 py-0.5 text-[11px] rounded-full bg-sky-500/20 text-sky-300 font-medium">
                           4 Active
                         </span>
                       </div>
@@ -422,7 +422,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                               </div>
                             </div>
                             <div className="text-right">
-                              <div className="text-xs font-semibold text-amber-300">
+                              <div className="text-xs font-semibold text-sky-300">
                                 {formatINR(l.quotedAmount)}
                               </div>
                               <div className="text-[10px] text-zinc-400">{l.status}</div>
@@ -445,7 +445,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       </div>
                       <button
                         onClick={() => onOpenApp('projects')}
-                        className="px-3 py-1.5 rounded-lg bg-amber-400 text-black text-xs font-semibold hover:bg-amber-300 transition cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-sky-400 text-black text-xs font-semibold hover:bg-sky-300 transition cursor-pointer"
                       >
                         Open Pipeline →
                       </button>
@@ -463,11 +463,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         return (
                           <div
                             key={p.id}
-                            className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-amber-500/40 transition flex flex-col justify-between"
+                            className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-sky-500/40 transition flex flex-col justify-between"
                           >
                             <div>
                               <div className="flex items-center justify-between gap-2 mb-2">
-                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-medium">
+                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-medium">
                                   {p.stage}
                                 </span>
                                 {p.contractSigned ? (
@@ -475,7 +475,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                                     <CheckCircle2 className="w-3 h-3" /> OTP Signed
                                   </span>
                                 ) : (
-                                  <span className="text-[11px] text-amber-400">Awaiting OTP</span>
+                                  <span className="text-[11px] text-sky-400">Awaiting OTP</span>
                                 )}
                               </div>
                               <div className="font-semibold text-white text-base">
@@ -501,7 +501,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                               </div>
                               <div className="flex justify-between">
                                 <span className="text-zinc-400">Est. Net Profit:</span>
-                                <span className="text-amber-300 font-semibold">
+                                <span className="text-sky-300 font-semibold">
                                   {formatINR(p.totalPackageValue - crewCost)}
                                 </span>
                               </div>
@@ -520,7 +520,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <div className="max-w-4xl mx-auto">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
                       <div>
-                        <div className="text-xs uppercase tracking-widest text-amber-300 mb-1">
+                        <div className="text-xs uppercase tracking-widest text-sky-300 mb-1">
                           {db.studio.studioName} • Official Client Portal
                         </div>
                         <h3 className="text-2xl font-serif-editorial text-white">
@@ -532,7 +532,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       </div>
                       <button
                         onClick={() => onOpenPortal('proj-201')}
-                        className="px-4 py-2 rounded-xl bg-amber-400 text-black text-xs font-semibold hover:bg-amber-300 transition cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-sky-400 text-black text-xs font-semibold hover:bg-sky-300 transition cursor-pointer"
                       >
                         Open Full Client Portal →
                       </button>
@@ -548,7 +548,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         </p>
                       </div>
                       <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                        <div className="flex items-center gap-2 text-amber-300 text-xs font-semibold mb-2">
+                        <div className="flex items-center gap-2 text-sky-300 text-xs font-semibold mb-2">
                           <Film className="w-4 h-4" /> Deliverables & Galleries
                         </div>
                         <p className="text-xs text-zinc-300">
@@ -594,7 +594,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                        <div className="text-xs text-amber-300 font-semibold mb-1">
+                        <div className="text-xs text-sky-300 font-semibold mb-1">
                           11 Nov 2026 • 11:00 AM - 04:00 PM
                         </div>
                         <div className="text-base font-semibold text-white">
@@ -611,7 +611,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         </div>
                       </div>
                       <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                        <div className="text-xs text-amber-300 font-semibold mb-1">
+                        <div className="text-xs text-sky-300 font-semibold mb-1">
                           12 Nov 2026 • 04:00 PM - 11:30 PM
                         </div>
                         <div className="text-base font-semibold text-white">
@@ -622,7 +622,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         </div>
                         <div className="mt-3 pt-3 border-t border-white/10 flex justify-between items-center text-xs">
                           <span className="text-zinc-400">Payout Fee: ₹18,000</span>
-                          <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">
+                          <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">
                             Scheduled
                           </span>
                         </div>
@@ -660,7 +660,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="max-w-2xl mx-auto text-center mb-14">
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-4">
               You're not disorganised.{' '}
-              <span className="italic text-amber-300">Your tools are.</span>
+              <span className="italic text-sky-300">Your tools are.</span>
             </h2>
             <p className="text-zinc-400 text-base">
               You didn't start a wedding photography business to become a spreadsheet manager.
@@ -726,7 +726,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-3">
-              One wedding, <span className="italic text-amber-300">enquiry to profit.</span>
+              One wedding, <span className="italic text-sky-300">enquiry to profit.</span>
             </h2>
             <p className="text-zinc-400 text-base">
               Three stages. Every one of them lives inside LensPod.
@@ -759,11 +759,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={() => setStageTab(s.num)}
                 className={`p-5 rounded-2xl border text-left transition cursor-pointer ${
                   stageTab === s.num
-                    ? 'bg-amber-500/10 border-amber-400/50 shadow-lg shadow-amber-500/10'
+                    ? 'bg-sky-500/10 border-sky-400/50 shadow-lg shadow-sky-500/10'
                     : 'bg-white/[0.02] border-white/10 hover:bg-white/[0.05]'
                 }`}
               >
-                <div className="text-xs font-mono text-amber-400 mb-1">{s.code}</div>
+                <div className="text-xs font-mono text-sky-400 mb-1">{s.code}</div>
                 <div className="text-lg font-semibold text-white">{s.title}</div>
                 <div className="text-xs text-zinc-400 mt-1">{s.sub}</div>
               </button>
@@ -774,7 +774,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {stageTab === 1 && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-amber-300 font-semibold">
+                  <span className="text-xs uppercase tracking-widest text-sky-300 font-semibold">
                     01 · Lead Capture & OTP Contracts
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-normal text-white mt-2 mb-4">
@@ -789,7 +789,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <div className="flex flex-wrap gap-3">
                     <button
                       onClick={() => onOpenApp('leads')}
-                      className="px-4 py-2.5 rounded-xl bg-amber-400 text-black text-xs font-semibold hover:bg-amber-300 transition cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-sky-400 text-black text-xs font-semibold hover:bg-sky-300 transition cursor-pointer"
                     >
                       Try Lead & Quote Builder →
                     </button>
@@ -814,7 +814,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         4 Events • Revision #2 • Instagram DM
                       </div>
                     </div>
-                    <span className="text-sm font-bold text-amber-300">{formatINR(425000)}</span>
+                    <span className="text-sm font-bold text-sky-300">{formatINR(425000)}</span>
                   </div>
                   <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
@@ -839,7 +839,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {stageTab === 2 && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-amber-300 font-semibold">
+                  <span className="text-xs uppercase tracking-widest text-sky-300 font-semibold">
                     02 · Events, Crew & Call Sheets
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-normal text-white mt-2 mb-4">
@@ -853,7 +853,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </p>
                   <button
                     onClick={() => onOpenApp('crew')}
-                    className="px-4 py-2.5 rounded-xl bg-amber-400 text-black text-xs font-semibold hover:bg-amber-300 transition cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-sky-400 text-black text-xs font-semibold hover:bg-sky-300 transition cursor-pointer"
                   >
                     Explore Crew & Event Scheduler →
                   </button>
@@ -869,7 +869,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     >
                       <div className="flex justify-between text-xs mb-1">
                         <span className="font-semibold text-white">{ev.name}</span>
-                        <span className="text-amber-300">{ev.date}</span>
+                        <span className="text-sky-300">{ev.date}</span>
                       </div>
                       <div className="text-[11px] text-zinc-400 mb-2">{ev.venue}</div>
                       <div className="flex flex-wrap gap-1.5">
@@ -891,7 +891,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {stageTab === 3 && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-amber-300 font-semibold">
+                  <span className="text-xs uppercase tracking-widest text-sky-300 font-semibold">
                     03 · Deliverables, Portal & GST Invoices
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-normal text-white mt-2 mb-4">
@@ -905,7 +905,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <div className="flex flex-wrap gap-3">
                     <button
                       onClick={() => onOpenApp('finances')}
-                      className="px-4 py-2.5 rounded-xl bg-amber-400 text-black text-xs font-semibold hover:bg-amber-300 transition cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-sky-400 text-black text-xs font-semibold hover:bg-sky-300 transition cursor-pointer"
                     >
                       Open GST Invoices & Finances →
                     </button>
@@ -938,7 +938,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                           className={`text-[10px] px-2 py-0.5 rounded-full ${
                             m.status === 'Paid'
                               ? 'bg-emerald-500/20 text-emerald-300'
-                              : 'bg-amber-500/20 text-amber-300'
+                              : 'bg-sky-500/20 text-sky-300'
                           }`}
                         >
                           {m.status}
@@ -961,7 +961,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <MessageSquare className="w-3.5 h-3.5" /> WhatsApp & Email, Automatic
             </div>
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-3">
-              Messages you'll <span className="italic text-amber-300">never type again.</span>
+              Messages you'll <span className="italic text-sky-300">never type again.</span>
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base">
               Each one goes out on its own, to the client, your crew or your own number, the moment
@@ -973,7 +973,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
               {db.automations.map((auto) => {
                 const badgeColors = {
-                  client: 'bg-amber-500/20 text-amber-300',
+                  client: 'bg-sky-500/20 text-sky-300',
                   crew: 'bg-sky-500/20 text-sky-300',
                   lead: 'bg-purple-500/20 text-purple-300',
                   you: 'bg-emerald-500/20 text-emerald-300',
@@ -984,7 +984,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     onClick={() => setSelectedAutoId(auto.id)}
                     className={`p-4 rounded-xl border text-left transition cursor-pointer flex flex-col justify-between ${
                       selectedAutoId === auto.id
-                        ? 'bg-amber-500/10 border-amber-400/50'
+                        ? 'bg-sky-500/10 border-sky-400/50'
                         : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.06]'
                     }`}
                   >
@@ -1043,7 +1043,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </span>
                 <button
                   onClick={() => onOpenApp('automations')}
-                  className="text-xs font-semibold text-amber-300 hover:text-amber-200 flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-sky-300 hover:text-sky-200 flex items-center gap-1 cursor-pointer"
                 >
                   Test in Automation Hub <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -1058,7 +1058,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-3">
-              Photographers said it <span className="italic text-amber-300">better than we can.</span>
+              Photographers said it <span className="italic text-sky-300">better than we can.</span>
             </h2>
             <p className="text-zinc-400 text-base">
               Unedited messages from studio owners running 30 to 80+ weddings a year.
@@ -1091,9 +1091,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-1 text-amber-400 mb-4">
+                  <div className="flex items-center gap-1 text-sky-400 mb-4">
                     {[...Array(5)].map((_, s) => (
-                      <Star key={s} className="w-4 h-4 fill-amber-400" />
+                      <Star key={s} className="w-4 h-4 fill-sky-400" />
                     ))}
                   </div>
                   <p className="text-sm text-zinc-200 leading-relaxed mb-6">"{t.quote}"</p>
@@ -1113,7 +1113,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-3">
-              Explore every module <span className="italic text-amber-300">live right now.</span>
+              Explore every module <span className="italic text-sky-300">live right now.</span>
             </h2>
             <p className="text-zinc-400 text-base">
               Six practical modules. No sales call needed — click any module to jump straight into
@@ -1163,12 +1163,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div
                 key={idx}
                 onClick={() => onOpenApp(item.tab)}
-                className="group p-6 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-amber-400/40 transition cursor-pointer flex flex-col justify-between"
+                className="group p-6 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-sky-400/40 transition cursor-pointer flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs text-amber-300 font-mono mb-3">
+                  <div className="flex items-center justify-between text-xs text-sky-300 font-mono mb-3">
                     <span>{item.code}</span>
-                    <span className="inline-flex items-center gap-1 text-zinc-400 group-hover:text-amber-300 transition">
+                    <span className="inline-flex items-center gap-1 text-zinc-400 group-hover:text-sky-300 transition">
                       Launch module <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -1186,7 +1186,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-10">
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-3">
-              Free to start. <span className="italic text-amber-300">Simple to grow.</span>
+              Free to start. <span className="italic text-sky-300">Simple to grow.</span>
             </h2>
             <p className="text-zinc-400 text-base mb-6">
               No card required to begin. Upgrade only once your studio outgrows the free plan.
@@ -1207,7 +1207,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={() => setBillingCycle('annual')}
                 className={`px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${
                   billingCycle === 'annual'
-                    ? 'bg-amber-400 text-black'
+                    ? 'bg-sky-400 text-black'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -1256,12 +1256,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
 
             {/* Plus */}
-            <div className="p-6 rounded-2xl bg-amber-500/[0.07] border-2 border-amber-400/60 flex flex-col justify-between relative">
-              <span className=" -top-3 left-6 px-2.5 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-bold uppercase tracking-wider absolute">
+            <div className="p-6 rounded-2xl bg-sky-500/[0.07] border-2 border-sky-400/60 flex flex-col justify-between relative">
+              <span className=" -top-3 left-6 px-2.5 py-0.5 rounded-full bg-sky-400 text-black text-[10px] font-bold uppercase tracking-wider absolute">
                 Most Popular
               </span>
               <div>
-                <div className="text-sm font-semibold text-amber-300 mb-1">Plus</div>
+                <div className="text-sm font-semibold text-sky-300 mb-1">Plus</div>
                 <div className="flex items-baseline gap-2 mb-1">
                   <span className="text-xs line-through text-zinc-500">
                     {billingCycle === 'annual' ? '₹11,999' : '₹1,299'}
@@ -1276,32 +1276,32 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p className="text-xs text-zinc-400 mb-6">For active studios doing 20–50 weddings.</p>
                 <ul className="space-y-2.5 text-xs text-zinc-200 mb-6">
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> <b>2</b> Admin users +{' '}
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> <b>2</b> Admin users +{' '}
                     <b>15</b> Team members
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> Track <b>200 / month</b> leads
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> Track <b>200 / month</b> leads
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> <b>50</b> Wedding projects
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> <b>50</b> Wedding projects
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> Tax invoices & payment receipts
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> Tax invoices & payment receipts
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> Quotations & revision history
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> Quotations & revision history
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> Automated WhatsApp & email reminders
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> Automated WhatsApp & email reminders
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> WhatsApp OTP contract signing
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> WhatsApp OTP contract signing
                   </li>
                 </ul>
               </div>
               <button
                 onClick={() => onOpenApp('overview')}
-                className="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-semibold transition cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-black text-xs font-semibold transition cursor-pointer"
               >
                 Start free, upgrade to Plus
               </button>
@@ -1369,22 +1369,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </p>
                 <ul className="space-y-2.5 text-xs text-zinc-300 mb-6">
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> White-labelled — zero LensPod
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> White-labelled — zero LensPod
                     branding
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> Your own WhatsApp Business API
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> Your own WhatsApp Business API
                     number
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> Private AWS cloud database
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> Private AWS cloud database
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> Webhooks, REST API & MCP support
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> Webhooks, REST API & MCP support
                     for LLMs
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0" /> Multiple brands under one account
+                    <Check className="w-4 h-4 text-sky-400 shrink-0" /> Multiple brands under one account
                   </li>
                 </ul>
               </div>
@@ -1404,7 +1404,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-3">
-              What you're <span className="italic text-amber-300">comparing us against.</span>
+              What you're <span className="italic text-sky-300">comparing us against.</span>
             </h2>
             <p className="text-zinc-400 text-base mb-6">
               Most studios are running one of these three right now. Pick yours.
@@ -1421,7 +1421,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => setCompareTab(t.id)}
                   className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
                     compareTab === t.id
-                      ? 'bg-amber-400 text-black font-semibold'
+                      ? 'bg-sky-400 text-black font-semibold'
                       : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -1439,7 +1439,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 {compareTab === 'generic' && 'Generic B2B CRM'}
                 {compareTab === 'overseas' && 'Overseas Tools'}
               </div>
-              <div className="col-span-4 text-amber-300">LensPod Studio OS</div>
+              <div className="col-span-4 text-sky-300">LensPod Studio OS</div>
             </div>
             <div className="divide-y divide-white/5">
               {comparisonRows[compareTab].map((r, i) => (
@@ -1468,7 +1468,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <Cloud className="w-3.5 h-3.5" /> Powered by AWS S3 + CloudFront CDN
             </div>
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-3">
-              Your data. <span className="italic text-amber-300">Your ownership.</span>
+              Your data. <span className="italic text-sky-300">Your ownership.</span>
             </h2>
             <p className="text-zinc-400 text-base">
               Enquiries, client details, contracts, images: all yours. Export everything, any day,
@@ -1507,7 +1507,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 key={idx}
                 className="p-5 rounded-2xl bg-white/[0.02] border border-white/10"
               >
-                <div className="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 mb-3">
+                <div className="w-8 h-8 rounded-lg bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-300 mb-3">
                   <Lock className="w-4 h-4" />
                 </div>
                 <h3 className="text-base font-semibold text-white mb-1.5">{sec.title}</h3>
@@ -1523,7 +1523,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-3">
-              The questions studio owners <span className="italic text-amber-300">ask first.</span>
+              The questions studio owners <span className="italic text-sky-300">ask first.</span>
             </h2>
           </div>
 
@@ -1540,7 +1540,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <span className="text-sm sm:text-base font-medium text-white">{f.q}</span>
                   <ChevronDown
                     className={`w-4 h-4 text-zinc-400 shrink-0 transition-transform ${
-                      openFaq === i ? 'rotate-180 text-amber-300' : ''
+                      openFaq === i ? 'rotate-180 text-sky-300' : ''
                     }`}
                   />
                 </button>
@@ -1558,9 +1558,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Footer CTA */}
       <footer className="py-16 border-t border-white/10 bg-[#08080A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-amber-500/15 border border-amber-500/30 text-center mb-12">
+          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-sky-500/15 via-sky-500/10 to-sky-500/15 border border-sky-500/30 text-center mb-12">
             <h2 className="text-3xl sm:text-5xl font-normal text-white mb-4">
-              Built in public, <span className="italic text-amber-300">with photographers.</span>
+              Built in public, <span className="italic text-sky-300">with photographers.</span>
             </h2>
             <p className="text-zinc-300 text-sm sm:text-base max-w-xl mx-auto mb-6">
               Try the full Studio CRM, test WhatsApp OTP Contract Signing, or submit a live test
@@ -1569,7 +1569,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="flex flex-wrap justify-center gap-3">
               <button
                 onClick={() => onOpenApp('overview')}
-                className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-semibold text-sm transition cursor-pointer"
+                className="px-6 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-black font-semibold text-sm transition cursor-pointer"
               >
                 Launch Studio CRM Workspace →
               </button>
@@ -1590,7 +1590,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
             <div className="flex items-center gap-2">
-              <Camera className="w-4 h-4 text-amber-400" />
+              <Camera className="w-4 h-4 text-sky-400" />
               <span className="text-zinc-300 font-semibold">LensPod Studio CRM</span>
               <span>• Hosted on AWS S3 & CloudFront</span>
             </div>

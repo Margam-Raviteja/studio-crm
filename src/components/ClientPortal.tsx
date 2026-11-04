@@ -63,7 +63,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
           <p className="mb-4">No projects found.</p>
           <button
             onClick={onBackToApp}
-            className="px-4 py-2 rounded-lg bg-amber-400 text-black font-semibold"
+            className="px-4 py-2 rounded-lg bg-sky-400 text-black font-semibold"
           >
             Back to Studio CRM
           </button>
@@ -108,7 +108,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
             <span className="text-zinc-600">|</span>
             <button
               onClick={onBackToApp}
-              className="text-xs text-amber-300 hover:text-amber-200 font-medium cursor-pointer"
+              className="text-xs text-sky-300 hover:text-sky-200 font-medium cursor-pointer"
             >
               Switch to Studio Owner CRM →
             </button>
@@ -123,7 +123,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                 setOtpSent(false);
                 setOtpError('');
               }}
-              className="bg-black/50 border border-white/15 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-amber-400"
+              className="bg-black/50 border border-white/15 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-sky-400"
             >
               {db.projects.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -136,11 +136,11 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
       </div>
 
       {/* Branded Studio Header */}
-      <div className="no-print relative border-b border-white/10 bg-gradient-to-b from-amber-500/10 via-[#121118] to-[#0D0C10] py-10 px-4">
+      <div className="no-print relative border-b border-white/10 bg-gradient-to-b from-sky-500/10 via-[#121118] to-[#0D0C10] py-10 px-4">
         <div className="max-w-5xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-amber-300 font-semibold mb-2">
+              <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-sky-300 font-semibold mb-2">
                 <Camera className="w-3.5 h-3.5" /> {db.studio.studioName} • Client Portal
               </div>
               <h1 className="text-4xl sm:text-5xl font-serif-editorial text-white mb-2">
@@ -148,12 +148,12 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
               </h1>
               <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-300">
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-amber-400" /> {project.primaryDate}
+                  <Calendar className="w-4 h-4 text-sky-400" /> {project.primaryDate}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-amber-400" /> {project.city}
+                  <MapPin className="w-4 h-4 text-sky-400" /> {project.city}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-amber-200 text-xs">
+                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-sky-200 text-xs">
                   {project.packageName}
                 </span>
               </div>
@@ -162,7 +162,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
             <div className="flex flex-wrap items-center gap-3">
               <div className="px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-right">
                 <div className="text-[11px] text-zinc-400">Current Stage</div>
-                <div className="text-sm font-semibold text-amber-300">{project.stage}</div>
+                <div className="text-sm font-semibold text-sky-300">{project.stage}</div>
               </div>
               <div className="px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-right">
                 <div className="text-[11px] text-zinc-400">Contract Status</div>
@@ -172,7 +172,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                       <CheckCircle2 className="w-4 h-4" /> Signed via OTP
                     </span>
                   ) : (
-                    <span className="text-amber-400">Signature Required</span>
+                    <span className="text-sky-400">Signature Required</span>
                   )}
                 </div>
               </div>
@@ -194,7 +194,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                   onClick={() => setActiveTab(t.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer ${
                     activeTab === t.id
-                      ? 'bg-amber-400 text-black font-semibold shadow-lg shadow-amber-500/20'
+                      ? 'bg-sky-400 text-black font-semibold shadow-lg shadow-sky-500/20'
                       : 'bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08] border border-white/10'
                   }`}
                 >
@@ -215,7 +215,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
             <div className="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-[#14131A] border border-white/10 space-y-6">
               <div className="flex items-start justify-between border-b border-white/10 pb-5">
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-amber-300 font-semibold">
+                  <span className="text-xs uppercase tracking-widest text-sky-300 font-semibold">
                     Wedding Photography & Cinematography Agreement
                   </span>
                   <h2 className="text-2xl font-serif-editorial text-white mt-1">
@@ -263,7 +263,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                           <span className="font-semibold text-white">{ev.name}</span> • {ev.date} (
                           {ev.time}) — <span className="text-zinc-400">{ev.venue}</span>
                         </div>
-                        <span className="text-amber-300">{ev.crew.length} Crew Assigned</span>
+                        <span className="text-sky-300">{ev.crew.length} Crew Assigned</span>
                       </div>
                     ))}
                   </div>
@@ -308,7 +308,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
 
             {/* Right Column: WhatsApp OTP Signing Box */}
             <div className="lg:col-span-4">
-              <div className="p-6 rounded-2xl bg-[#16151E] border border-amber-400/30 sticky top-6">
+              <div className="p-6 rounded-2xl bg-[#16151E] border border-sky-400/30 sticky top-6">
                 {project.contractSigned ? (
                   <div className="space-y-4">
                     <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
@@ -339,13 +339,13 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                       </div>
                       <div className="flex justify-between">
                         <span className="text-zinc-400">Verification Method:</span>
-                        <span className="text-amber-300">WhatsApp 2FA OTP</span>
+                        <span className="text-sky-300">WhatsApp 2FA OTP</span>
                       </div>
                     </div>
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    <div className="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                    <div className="w-11 h-11 rounded-xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-300">
                       <FileCheck2 className="w-5 h-5" />
                     </div>
                     <div>
@@ -373,7 +373,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                         </div>
                         <button
                           onClick={() => setOtpSent(true)}
-                          className="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-semibold text-xs sm:text-sm transition cursor-pointer"
+                          className="w-full py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-black font-semibold text-xs sm:text-sm transition cursor-pointer"
                         >
                           Send 4-Digit OTP on WhatsApp
                         </button>
@@ -395,7 +395,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                             placeholder="4829"
                             value={otpValue}
                             onChange={(e) => setOtpValue(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-amber-400/50 text-center font-mono text-lg tracking-widest text-white"
+                            className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-sky-400/50 text-center font-mono text-lg tracking-widest text-white"
                             required
                           />
                         </div>
@@ -435,7 +435,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
               ) : (
                 <button
                   onClick={() => confirmClientEvents(project.id)}
-                  className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-semibold transition cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-black text-xs font-semibold transition cursor-pointer"
                 >
                   Confirm All Event Timings & Venues
                 </button>
@@ -450,14 +450,14 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-semibold text-amber-300">{ev.date}</span>
+                      <span className="text-xs font-semibold text-sky-300">{ev.date}</span>
                       <span className="text-xs text-zinc-400 flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" /> {ev.time}
                       </span>
                     </div>
                     <h4 className="text-xl font-semibold text-white mb-1">{ev.name}</h4>
                     <p className="text-xs text-zinc-300 flex items-center gap-1.5 mb-4">
-                      <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" /> {ev.venue} •{' '}
+                      <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" /> {ev.venue} •{' '}
                       {ev.guestCount} Guests
                     </p>
                   </div>
@@ -514,7 +514,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                           className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${
                             isReady
                               ? 'bg-emerald-500/20 text-emerald-300'
-                              : 'bg-amber-500/15 text-amber-300'
+                              : 'bg-sky-500/15 text-sky-300'
                           }`}
                         >
                           {del.status}
@@ -531,7 +531,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                         href={del.deliveryUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-semibold transition"
+                        className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-black text-xs font-semibold transition"
                       >
                         Open Gallery / Watch Film <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -565,10 +565,10 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                   Instant WhatsApp Receipt Verified
                 </div>
               </div>
-              <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
-                <div className="text-xs text-amber-300 mb-1">Remaining Balance</div>
-                <div className="text-2xl font-bold text-amber-300">{formatINR(balanceDue)}</div>
-                <div className="text-[11px] text-amber-200/70 mt-1">
+              <div className="p-5 rounded-2xl bg-sky-500/10 border border-sky-500/25">
+                <div className="text-xs text-sky-300 mb-1">Remaining Balance</div>
+                <div className="text-2xl font-bold text-sky-300">{formatINR(balanceDue)}</div>
+                <div className="text-[11px] text-sky-200/70 mt-1">
                   UPI ID: {db.studio.upiId}
                 </div>
               </div>
@@ -587,7 +587,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                         className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
                           m.status === 'Paid'
                             ? 'bg-emerald-500/20 text-emerald-300'
-                            : 'bg-amber-500/20 text-amber-300'
+                            : 'bg-sky-500/20 text-sky-300'
                         }`}
                       >
                         {m.status}
@@ -612,7 +612,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                     {m.status !== 'Paid' && (
                       <button
                         onClick={() => recordPayment(project.id, m.id, 'UPI')}
-                        className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                       >
                         <CreditCard className="w-3.5 h-3.5" /> Pay Now (UPI)
                       </button>
@@ -668,7 +668,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                   className={`inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-bold uppercase ${
                     invoiceModal.milestone.status === 'Paid'
                       ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-amber-100 text-amber-800'
+                      : 'bg-sky-100 text-sky-800'
                   }`}
                 >
                   {invoiceModal.milestone.status}

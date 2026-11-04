@@ -298,14 +298,14 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           {/* Brand Header */}
           <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black font-bold">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-sky-600 flex items-center justify-center text-black font-bold">
                 <Camera className="w-4 h-4 stroke-[2.3]" />
               </div>
               <div>
                 <div className="text-sm font-bold text-white leading-none">
                   {db.studio.studioName}
                 </div>
-                <div className="text-[11px] text-amber-300 mt-0.5 flex items-center gap-1">
+                <div className="text-[11px] text-sky-300 mt-0.5 flex items-center gap-1">
                   <span>{db.studio.plan} Plan</span>
                   <span>•</span>
                   <span className="text-emerald-400">
@@ -333,7 +333,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 onClick={() => setRolePerspective('owner')}
                 className={`py-1.5 rounded-lg font-medium transition cursor-pointer ${
                   rolePerspective === 'owner'
-                    ? 'bg-amber-400 text-black font-semibold'
+                    ? 'bg-sky-400 text-black font-semibold'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -389,7 +389,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                   onClick={() => setActiveTab(item.id)}
                   className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30'
+                      ? 'bg-sky-400/15 text-sky-300 border border-sky-400/30'
                       : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'
                   }`}
                 >
@@ -412,7 +412,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         <div className="hidden lg:block p-4 border-t border-white/10 space-y-2">
           <button
             onClick={() => onOpenPortal(selectedProject?.id || 'proj-201')}
-            className="w-full py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center justify-between cursor-pointer"
+            className="w-full py-2 px-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-semibold flex items-center justify-between cursor-pointer"
           >
             <span>Open Client Portal</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -449,7 +449,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => setShowNewLeadModal(true)}
-              className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" /> New Enquiry
             </button>
@@ -485,14 +485,14 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                   <div className="text-2xl font-bold text-emerald-400">
                     {formatINR(totalCollected)}
                   </div>
-                  <div className="text-xs text-amber-300 mt-2">
+                  <div className="text-xs text-sky-300 mt-2">
                     Pending Dues: {formatINR(totalPendingReceivables)}
                   </div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-[#14151D] border border-white/10">
                   <div className="text-xs text-zinc-400 mb-1">Net Studio Profit (After Crew)</div>
-                  <div className="text-2xl font-bold text-amber-300">
+                  <div className="text-2xl font-bold text-sky-300">
                     {formatINR(netStudioProfit)}
                   </div>
                   <div className="text-xs text-zinc-400 mt-2">
@@ -526,7 +526,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     </div>
                     <button
                       onClick={() => setActiveTab('projects')}
-                      className="text-xs text-amber-300 hover:underline cursor-pointer"
+                      className="text-xs text-sky-300 hover:underline cursor-pointer"
                     >
                       View all →
                     </button>
@@ -540,14 +540,14 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       return (
                         <div
                           key={p.id}
-                          className="p-4 rounded-xl bg-black/30 border border-white/10 hover:border-amber-400/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          className="p-4 rounded-xl bg-black/30 border border-white/10 hover:border-sky-400/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                         >
                           <div>
                             <div className="flex items-center gap-2 mb-1">
                               <span className="font-semibold text-white text-base">
                                 {p.coupleName}
                               </span>
-                              <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
+                              <span className="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">
                                 {p.stage}
                               </span>
                               {p.contractSigned ? (
@@ -584,7 +584,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                             </button>
                             <button
                               onClick={() => onOpenPortal(p.id)}
-                              className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-black text-xs font-semibold cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-black text-xs font-semibold cursor-pointer"
                             >
                               Portal
                             </button>
@@ -608,7 +608,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     </div>
                     <button
                       onClick={() => setActiveTab('automations')}
-                      className="text-xs text-amber-300 hover:underline cursor-pointer"
+                      className="text-xs text-sky-300 hover:underline cursor-pointer"
                     >
                       Configure →
                     </button>
@@ -648,7 +648,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                   </span>
                   <button
                     onClick={onOpenEnquiryForm}
-                    className="text-xs text-amber-300 hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-xs text-sky-300 hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     Open Public Enquiry Form <ExternalLink className="w-3 h-3" />
                   </button>
@@ -660,7 +660,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     onClick={() => setSelectedLeadId(lead.id)}
                     className={`p-4 rounded-2xl border transition cursor-pointer ${
                       selectedLead?.id === lead.id
-                        ? 'bg-amber-500/10 border-amber-400/50'
+                        ? 'bg-sky-500/10 border-sky-400/50'
                         : 'bg-[#14151D] border-white/10 hover:bg-white/[0.04]'
                     }`}
                   >
@@ -670,7 +670,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${
                           lead.status === 'Booked'
                             ? 'bg-emerald-500/20 text-emerald-300'
-                            : 'bg-amber-500/20 text-amber-300'
+                            : 'bg-sky-500/20 text-sky-300'
                         }`}
                       >
                         {lead.status}
@@ -684,7 +684,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         Quote Rev #{lead.quoteRevision}:{' '}
                         <b className="text-white">{formatINR(lead.quotedAmount)}</b>
                       </span>
-                      <span className="text-amber-300 font-medium">View Quote →</span>
+                      <span className="text-sky-300 font-medium">View Quote →</span>
                     </div>
                   </div>
                 ))}
@@ -758,7 +758,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       </span>
                       <button
                         onClick={() => handleAddQuoteItem(selectedLead)}
-                        className="text-xs text-amber-300 hover:text-amber-200 font-semibold flex items-center gap-1 cursor-pointer"
+                        className="text-xs text-sky-300 hover:text-sky-200 font-semibold flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Line Item
                       </button>
@@ -780,7 +780,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                                 );
                                 updateLeadQuote(selectedLead.id, updated);
                               }}
-                              className="w-full bg-transparent text-sm font-semibold text-white focus:outline-none border-b border-transparent focus:border-amber-400"
+                              className="w-full bg-transparent text-sm font-semibold text-white focus:outline-none border-b border-transparent focus:border-sky-400"
                             />
                             <input
                               type="text"
@@ -806,7 +806,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                                 );
                                 updateLeadQuote(selectedLead.id, updated);
                               }}
-                              className="w-28 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-right text-sm font-semibold text-amber-300"
+                              className="w-28 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-right text-sm font-semibold text-sky-300"
                             />
                           </div>
                           <div className="sm:col-span-1 text-right">
@@ -822,16 +822,16 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       ))}
                     </div>
 
-                    <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-between">
+                    <div className="p-4 rounded-xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-between">
                       <div>
-                        <div className="text-xs text-amber-200">
+                        <div className="text-xs text-sky-200">
                           Total Quoted Package (Revision #{selectedLead.quoteRevision})
                         </div>
                         <div className="text-[11px] text-zinc-400">
                           Client Estimated Budget: {formatINR(selectedLead.estimatedBudget)}
                         </div>
                       </div>
-                      <div className="text-2xl font-bold text-amber-300">
+                      <div className="text-2xl font-bold text-sky-300">
                         {formatINR(selectedLead.quotedAmount)}
                       </div>
                     </div>
@@ -865,7 +865,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       onClick={() => setSelectedProjectId(p.id)}
                       className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
                         selectedProject.id === p.id
-                          ? 'bg-amber-400 text-black'
+                          ? 'bg-sky-400 text-black'
                           : 'bg-white/5 text-zinc-300 hover:bg-white/10'
                       }`}
                     >
@@ -880,7 +880,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     onChange={(e) =>
                       updateProjectStage(selectedProject.id, e.target.value as ProjectStage)
                     }
-                    className="bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-amber-300 font-semibold"
+                    className="bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-sky-300 font-semibold"
                   >
                     {PROJECT_STAGES.map((st) => (
                       <option key={st} value={st}>
@@ -891,7 +891,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
 
                   <button
                     onClick={() => onOpenPortal(selectedProject.id)}
-                    className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                   >
                     Launch Couple Portal <ExternalLink className="w-3.5 h-3.5" />
                   </button>
@@ -955,7 +955,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                                   className={`px-2 py-0.5 rounded text-[10px] font-semibold cursor-pointer ${
                                     c.paid
                                       ? 'bg-emerald-500/20 text-emerald-300'
-                                      : 'bg-amber-500/20 text-amber-300'
+                                      : 'bg-sky-500/20 text-sky-300'
                                   }`}
                                 >
                                   {c.paid ? 'Paid ✓' : 'Mark Paid'}
@@ -998,7 +998,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                                 );
                               }
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 text-xs font-medium cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 text-sky-300 text-xs font-medium cursor-pointer"
                           >
                             + Assign & Notify on WhatsApp
                           </button>
@@ -1045,7 +1045,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                                     `https://gallery.rawstories.in/${selectedProject.slug}`
                                 )
                               }
-                              className="bg-black/60 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-amber-300"
+                              className="bg-black/60 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-sky-300"
                             >
                               {DELIVERABLE_STATUSES.map((st) => (
                                 <option key={st} value={st}>
@@ -1095,7 +1095,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                                 onClick={() =>
                                   recordPayment(selectedProject.id, m.id, 'UPI')
                                 }
-                                className="px-2.5 py-1 rounded-lg bg-amber-400 text-black text-[11px] font-semibold cursor-pointer"
+                                className="px-2.5 py-1 rounded-lg bg-sky-400 text-black text-[11px] font-semibold cursor-pointer"
                               >
                                 Record Paid
                               </button>
@@ -1146,7 +1146,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 </div>
                 <button
                   onClick={() => setShowNewCrewModal(true)}
-                  className="px-3.5 py-2 rounded-xl bg-amber-400 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-sky-400 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add Crew Member
                 </button>
@@ -1177,7 +1177,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     >
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <div className="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-sm">
+                          <div className="w-10 h-10 rounded-xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-300 font-bold text-sm">
                             {member.avatarInitials}
                           </div>
                           <span
@@ -1191,7 +1191,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           </span>
                         </div>
                         <h4 className="text-base font-semibold text-white">{member.name}</h4>
-                        <div className="text-xs text-amber-300 mb-1">{member.role}</div>
+                        <div className="text-xs text-sky-300 mb-1">{member.role}</div>
                         <div className="text-xs text-zinc-400 mb-4">
                           {member.city} • {member.phone}
                         </div>
@@ -1213,7 +1213,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           <span
                             className={
                               unpaidDues > 0
-                                ? 'text-amber-300 font-semibold'
+                                ? 'text-sky-300 font-semibold'
                                 : 'text-emerald-400 font-medium'
                             }
                           >
@@ -1278,7 +1278,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                               {formatINR(collected)}
                             </td>
                             <td className="py-3.5 pr-4 text-rose-300">{formatINR(crewCost)}</td>
-                            <td className="py-3.5 pr-4 font-bold text-amber-300">
+                            <td className="py-3.5 pr-4 font-bold text-sky-300">
                               {formatINR(net)}
                             </td>
                             <td className="py-3.5 text-right">
@@ -1312,7 +1312,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-mono text-amber-300">
+                            <span className="text-xs font-mono text-sky-300">
                               {m.invoiceNumber}
                             </span>
                             <span className="text-sm font-semibold text-white">
@@ -1322,7 +1322,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                               className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
                                 m.status === 'Paid'
                                   ? 'bg-emerald-500/20 text-emerald-300'
-                                  : 'bg-amber-500/20 text-amber-300'
+                                  : 'bg-sky-500/20 text-sky-300'
                               }`}
                             >
                               {m.status}
@@ -1347,7 +1347,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           {m.status !== 'Paid' && (
                             <button
                               onClick={() => recordPayment(p.id, m.id, 'Bank NEFT/RTGS')}
-                              className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-black text-xs font-semibold cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-black text-xs font-semibold cursor-pointer"
                             >
                               Mark Paid
                             </button>
@@ -1384,7 +1384,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-white">{rule.title}</span>
-                        <span className="text-[10px] uppercase px-2 py-0.5 rounded-full bg-white/10 text-amber-300">
+                        <span className="text-[10px] uppercase px-2 py-0.5 rounded-full bg-white/10 text-sky-300">
                           To: {rule.recipientType}
                         </span>
                       </div>
@@ -1400,7 +1400,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           onClick={() => toggleAutomation(rule.id)}
                           className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
                             rule.enabled
-                              ? 'bg-amber-400 text-black'
+                              ? 'bg-sky-400 text-black'
                               : 'bg-white/10 text-zinc-400'
                           }`}
                         >
@@ -1505,7 +1505,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3">
                   <button
                     onClick={handleExportCsv}
-                    className="px-4 py-2 rounded-xl bg-amber-400 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-sky-400 text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" /> Export All Studio Data (CSV)
                   </button>
@@ -1527,8 +1527,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 </h3>
                 <p className="text-xs text-zinc-300 leading-relaxed">
                   This project includes a complete, production-ready AWS CloudFormation template (
-                  <code className="text-amber-300">aws/cloudformation-s3-cloudfront.yaml</code>) and
-                  automated Node.js SDK deployer (<code className="text-amber-300">aws/deploy.mjs</code>
+                  <code className="text-sky-300">aws/cloudformation-s3-cloudfront.yaml</code>) and
+                  automated Node.js SDK deployer (<code className="text-sky-300">aws/deploy.mjs</code>
                   ) that provisions:
                 </p>
                 <ul className="space-y-2 text-xs text-zinc-300">
@@ -1549,7 +1549,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     API Gateway handler (<code>aws/lambda-api.mjs</code>)
                   </li>
                 </ul>
-                <div className="p-3.5 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-amber-200">
+                <div className="p-3.5 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-sky-200">
                   $ cd ~/studio-crm && npm run deploy:aws
                 </div>
               </div>
@@ -1632,7 +1632,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-amber-400 text-black text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-sky-400 text-black text-xs font-semibold cursor-pointer"
                 >
                   Save Lead & Auto-Reply on WhatsApp
                 </button>
@@ -1707,7 +1707,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-amber-400 text-black text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-sky-400 text-black text-xs font-semibold cursor-pointer"
                 >
                   Add to Crew Roster
                 </button>
@@ -1774,7 +1774,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-amber-400 text-black text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-sky-400 text-black text-xs font-semibold cursor-pointer"
                 >
                   Add Event
                 </button>

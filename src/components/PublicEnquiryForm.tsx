@@ -80,7 +80,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
           </button>
           <button
             onClick={onOpenAppLeads}
-            className="text-xs text-amber-300 hover:text-amber-200 font-medium cursor-pointer"
+            className="text-xs text-sky-300 hover:text-sky-200 font-medium cursor-pointer"
           >
             View in Studio Leads Inbox →
           </button>
@@ -88,7 +88,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
 
         <div className="p-6 sm:p-10 rounded-3xl bg-[#13131A] border border-white/10 shadow-2xl">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-semibold mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-semibold mb-3">
               <Camera className="w-3.5 h-3.5" /> {db.studio.studioName}
             </div>
             <h1 className="text-3xl sm:text-4xl font-serif-editorial text-white mb-2">
@@ -115,7 +115,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <button
                   onClick={onOpenAppLeads}
-                  className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-semibold cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-black text-xs font-semibold cursor-pointer"
                 >
                   Open Studio Leads Inbox to Convert This Lead →
                 </button>
@@ -143,7 +143,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
                     placeholder="e.g., Tara & Siddharth"
                     value={coupleName}
                     onChange={(e) => setCoupleName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
                   />
                 </div>
                 <div>
@@ -156,7 +156,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
                     placeholder="+91 98450 00000"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
                   />
                 </div>
               </div>
@@ -171,7 +171,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
                     required
                     value={weddingDate}
                     onChange={(e) => setWeddingDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
                   />
                 </div>
                 <div>
@@ -184,7 +184,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
                     placeholder="e.g., Jaipur / Coorg"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
                   />
                 </div>
                 <div>
@@ -196,7 +196,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
                     placeholder="e.g., Fairmont Jaipur"
                     value={venue}
                     onChange={(e) => setVenue(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
                   />
                 </div>
               </div>
@@ -215,7 +215,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
                         onClick={() => toggleEvent(ev)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
                           active
-                            ? 'bg-amber-400 text-black font-semibold'
+                            ? 'bg-sky-400 text-black font-semibold'
                             : 'bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10'
                         }`}
                       >
@@ -238,7 +238,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
                     step={25000}
                     value={estimatedBudget}
                     onChange={(e) => setEstimatedBudget(Number(e.target.value))}
-                    className="w-full accent-amber-400"
+                    className="w-full accent-sky-400"
                   />
                 </div>
                 <div>
@@ -250,7 +250,7 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
                     placeholder="couple@email.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
                   />
                 </div>
               </div>
@@ -264,13 +264,13 @@ export const PublicEnquiryForm: React.FC<PublicEnquiryFormProps> = ({
                   placeholder="We love warm candid moments, documentary storytelling, and want a high-energy Sangeet aftermovie..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-black font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
               >
                 <Send className="w-4 h-4" /> Submit Wedding Enquiry
               </button>
