@@ -24,7 +24,11 @@ re-apply without touching git history.
 | `aws/cloudformation-s3-cloudfront.yaml` | `a6478416…` | `3ddd27ce…` | modified — security headers, bucket durability, `/api/*` guard |
 | `aws/deploy.mjs` | `17d43d6a…` | `c829d937…` | modified — cache-control, concurrency, waiter, stack detection |
 | `aws/github-actions-deploy.yml` | `fbc14f5b…` | *(deleted)* | **deleted** — was never picked up by GitHub |
-| `.github/workflows/deploy.yml` | *(did not exist)* | `19e4fa14…` | **created** — real workflow + OIDC |
+| `.github/workflows/deploy.yml` | *(did not exist)* | `4aec011a…` | **created** — real workflow + OIDC |
+
+> Updated 2026-12-04: bumped `actions/checkout@v4`→`@v7`, `actions/setup-node@v4`→`@v7`,
+> `aws-actions/configure-aws-credentials@v4`→`@v6` to clear the Node 20 deprecation warning on CI
+> runners. `after/` and `after.sha256` were refreshed alongside this change.
 
 Full SHA-256 values live in `before.sha256` / `after.sha256`.
 
