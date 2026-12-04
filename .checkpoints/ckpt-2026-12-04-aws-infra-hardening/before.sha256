@@ -1,0 +1,4 @@
+02336ff41cc9eb87cce2aace2ffbb6580cea8365363506cf896bc31ba977177c  before/README.md
+a647841677b85a505ed11ef85a8c1f73bfc7cb1d88d09d865bae84a6950099d9  before/aws/cloudformation-s3-cloudfront.yaml
+17d43d6a298702f8eb4fc1dcadca472cd8530a966792de54d3cf53f3a0263119  before/aws/deploy.mjs
+fbc14f5be2569cb064fd6e0c2c7049a22b5434fc7d9fa5ec16374db90dd3d596  before/aws/github-actions-deploy.yml

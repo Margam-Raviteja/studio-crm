@@ -1,0 +1,215 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  LensPod Wedding Photography Studio CRM — Production AWS S3 + CloudFront Stack
+  with Origin Access Control (OAC), AES-256 encryption, Brotli/Gzip compression,
+  SPA routing, hardened security headers, and blocked unbacked /api/* paths.
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: lenspod-studio-crm
+    MinLength: 3
+    MaxLength: 40
+    AllowedPattern: '^[a-z0-9][a-z0-9-]*[a-z0-9]$'
+    ConstraintDescription: Lowercase letters, digits and hyphens only (3-40 chars).
+    Description: Prefix used for S3 and CloudFront resources
+
+Resources:
+  LensPodFrontendBucket:
+    Type: AWS::S3::Bucket
+    # Keep the built site if the stack is deleted or the logical ID changes.
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      # Disable ACLs entirely — bucket ownership is enforced, so no object can be
+      # made public even if code or tooling tries to set a public-read ACL.
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: AbortIncompleteMultipartUploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+          # Keeps a 90-day undo window without paying for old bundles forever.
+          - Id: ExpireOldNoncurrentVersions
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 90
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+
+  LensPodOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${ProjectName}-oac-${AWS::StackName}'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  LensPodSecurityHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${ProjectName}-security-headers'
+        Comment: HSTS, nosniff, clickjacking and CSP hardening for LensPod
+        SecurityHeadersConfig:
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 63072000 # 2 years
+            IncludeSubdomains: true
+            Preload: false # set true only after the hostname is on the HSTS preload list
+            Override: true
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: DENY
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: strict-origin-when-cross-origin
+            Override: true
+          # If you add a separate API origin (VITE_API_URL), extend connect-src with it.
+          # 'unsafe-inline' for style-src keeps React `style={{...}}` props working.
+          ContentSecurityPolicy:
+            ContentSecurityPolicy: >-
+              default-src 'self';
+              script-src 'self';
+              style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+              font-src 'self' https://fonts.gstatic.com data:;
+              img-src 'self' data: blob:;
+              connect-src 'self';
+              frame-ancestors 'none';
+              base-uri 'self';
+              form-action 'self';
+              object-src 'none'
+            Override: true
+
+  LensPodApiGuard:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub '${ProjectName}-api-guard'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Return JSON 404 for /api/* (no API origin is attached to this distribution)
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var uri = event.request.uri;
+          if (uri === '/api' || uri.indexOf('/api/') === 0) {
+            return {
+              statusCode: 404,
+              statusDescription: 'Not Found',
+              headers: {
+                'content-type': { value: 'application/json; charset=utf-8' },
+                'cache-control': { value: 'no-store' }
+              },
+              body: {
+                encoding: 'text',
+                data: '{"error":"API is not deployed on this distribution"}'
+              }
+            };
+          }
+          return event.request;
+        }
+
+  LensPodCDN:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub '${ProjectName} Wedding Studio CRM & Client Portal'
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        PriceClass: PriceClass_All
+        # Dual-stack: answer AAAA queries as well as A. Set false only if you
+        # deliberately need an IPv4-only distribution.
+        IPV6Enabled: true
+        Origins:
+          - Id: S3Origin
+            DomainName: !GetAtt LensPodFrontendBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt LensPodOAC.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        DefaultCacheBehavior:
+          TargetOriginId: S3Origin
+          # https-only (not redirect-to-https) closes the plaintext first-hop window.
+          ViewerProtocolPolicy: https-only
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # AWS managed: CachingOptimized
+          ResponseHeadersPolicyId: !Ref LensPodSecurityHeaders
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt LensPodApiGuard.FunctionARN
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+
+  LensPodBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref LensPodFrontendBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowCloudFrontServicePrincipalReadOnly
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${LensPodFrontendBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${LensPodCDN}'
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt LensPodFrontendBucket.Arn
+              - !Sub '${LensPodFrontendBucket.Arn}/*'
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+
+Outputs:
+  BucketName:
+    Description: S3 Bucket hosting the LensPod build artifacts
+    Value: !Ref LensPodFrontendBucket
+  CloudFrontDistributionId:
+    Description: CloudFront Distribution ID for cache invalidation
+    Value: !Ref LensPodCDN
+  CloudFrontDomainName:
+    Description: CloudFront Domain Name
+    Value: !GetAtt LensPodCDN.DomainName
+  WebsiteURL:
+    Description: Live HTTPS URL for LensPod Studio CRM
+    Value: !Sub 'https://${LensPodCDN.DomainName}'

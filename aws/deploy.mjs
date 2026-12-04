@@ -8,6 +8,8 @@
  *   export AWS_SECRET_ACCESS_KEY="..."
  *   export AWS_REGION="ap-south-1" # Mumbai (default)
  *   npm run deploy:aws
+ *
+ * In CI prefer GitHub OIDC (no static keys) — see .github/workflows/deploy.yml.
  */
 
 import fs from 'node:fs';
@@ -32,6 +34,10 @@ const TEMPLATE_PATH = path.join(__dirname, 'cloudformation-s3-cloudfront.yaml');
 
 const REGION = process.env.AWS_REGION || 'ap-south-1';
 const STACK_NAME = process.env.AWS_STACK_NAME || 'lenspod-studio-crm-prod';
+const UPLOAD_CONCURRENCY = Number(process.env.UPLOAD_CONCURRENCY || 10);
+
+// CloudFront creation regularly exceeds 15 minutes on a first deploy.
+const STACK_WAIT_SECONDS = Number(process.env.STACK_WAIT_SECONDS || 1800);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -39,14 +45,40 @@ const MIME_TYPES = {
   '.mjs': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.map': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
   '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
   '.woff2': 'font/woff2',
+  '.wasm': 'application/wasm',
 };
+
+// Stable filenames that must never be cached for a year.
+const NEVER_IMMUTABLE = new Set([
+  'favicon.ico',
+  'favicon.svg',
+  'robots.txt',
+  'sitemap.xml',
+  'manifest.webmanifest',
+  'site.webmanifest',
+]);
+
+function cacheControlFor(key) {
+  if (key.endsWith('.html')) return 'no-cache, no-store, must-revalidate';
+  const isHashedAsset = key.startsWith('assets/') && /-[A-Za-z0-9_-]{8,}\./.test(key);
+  if (isHashedAsset) return 'public, max-age=31536000, immutable';
+  if (NEVER_IMMUTABLE.has(path.posix.basename(key))) return 'public, max-age=3600';
+  return 'public, max-age=86400';
+}
 
 function getAllFiles(dir, baseDir = dir) {
   let results = [];
@@ -64,12 +96,43 @@ function getAllFiles(dir, baseDir = dir) {
   return results;
 }
 
+/** Runs `fn` over `items` with at most `limit` promises in flight. */
+async function mapWithConcurrency(items, limit, fn) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  const workerCount = Math.max(1, Math.min(limit, items.length));
+
+  await Promise.all(
+    Array.from({ length: workerCount }, async () => {
+      for (;;) {
+        const index = cursor++;
+        if (index >= items.length) return;
+        results[index] = await fn(items[index], index);
+      }
+    })
+  );
+
+  return results;
+}
+
+const UNUSABLE_STACK_STATUSES = new Set([
+  'ROLLBACK_COMPLETE',
+  'ROLLBACK_FAILED',
+  'CREATE_FAILED',
+  'DELETE_FAILED',
+  'UPDATE_ROLLBACK_FAILED',
+]);
+
 async function deploy() {
   console.log('🚀 Starting LensPod AWS S3 + CloudFront Deployment...');
   console.log(`📍 Target AWS Region: ${REGION} | Stack: ${STACK_NAME}`);
 
   if (!fs.existsSync(DIST_DIR)) {
     console.error('❌ Build directory dist/ not found. Run "npm run build" first.');
+    process.exit(1);
+  }
+  if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
+    console.error('❌ dist/index.html not found. The build produced no entry point.');
     process.exit(1);
   }
 
@@ -90,29 +153,42 @@ async function deploy() {
   const cfn = new CloudFormationClient({ region: REGION });
   const templateBody = fs.readFileSync(TEMPLATE_PATH, 'utf-8');
 
-  let stackExists = false;
+  let existingStack;
   try {
-    await cfn.send(new DescribeStacksCommand({ StackName: STACK_NAME }));
-    stackExists = true;
-  } catch {
-    stackExists = false;
+    const described = await cfn.send(new DescribeStacksCommand({ StackName: STACK_NAME }));
+    existingStack = described.Stacks?.[0];
+  } catch (err) {
+    // Only "stack does not exist" means create; anything else (AccessDenied,
+    // throttling, bad credentials) must surface instead of triggering a create.
+    if (err.name !== 'ValidationError') throw err;
+    existingStack = undefined;
   }
 
-  if (!stackExists) {
+  if (!existingStack) {
     console.log('📦 Creating CloudFormation stack (S3 Bucket + CloudFront OAC + CDN)...');
     await cfn.send(
       new CreateStackCommand({
         StackName: STACK_NAME,
         TemplateBody: templateBody,
+        Tags: [{ Key: 'Project', Value: 'lenspod-studio-crm' }],
       })
     );
-    console.log('⏳ Waiting for CloudFront distribution to deploy (typically 3-5 mins)...');
+    console.log(`⏳ Waiting for CloudFront distribution to deploy (up to ${STACK_WAIT_SECONDS / 60} mins)...`);
     await waitUntilStackCreateComplete(
-      { client: cfn, maxWaitTime: 900 },
+      { client: cfn, maxWaitTime: STACK_WAIT_SECONDS },
       { StackName: STACK_NAME }
     );
   } else {
-    console.log('🔄 Updating existing CloudFormation stack...');
+    if (UNUSABLE_STACK_STATUSES.has(existingStack.StackStatus)) {
+      console.error(
+        `\n❌ Stack "${STACK_NAME}" is in ${existingStack.StackStatus} and cannot be updated.`
+      );
+      console.error('Delete it first, then re-run the deploy:');
+      console.error(`  aws cloudformation delete-stack --stack-name ${STACK_NAME} --region ${REGION}`);
+      process.exit(1);
+    }
+
+    console.log(`🔄 Updating existing CloudFormation stack (${existingStack.StackStatus})...`);
     try {
       await cfn.send(
         new UpdateStackCommand({
@@ -121,7 +197,7 @@ async function deploy() {
         })
       );
       await waitUntilStackUpdateComplete(
-        { client: cfn, maxWaitTime: 900 },
+        { client: cfn, maxWaitTime: STACK_WAIT_SECONDS },
         { StackName: STACK_NAME }
       );
     } catch (err) {
@@ -133,35 +209,54 @@ async function deploy() {
   }
 
   const desc = await cfn.send(new DescribeStacksCommand({ StackName: STACK_NAME }));
-  const outputs = desc.Stacks[0].Outputs || [];
+  const stack = desc.Stacks?.[0];
+  const outputs = stack?.Outputs || [];
   const getOutput = (key) => outputs.find((o) => o.OutputKey === key)?.OutputValue;
 
   const bucketName = getOutput('BucketName');
   const distributionId = getOutput('CloudFrontDistributionId');
   const websiteUrl = getOutput('WebsiteURL');
 
+  if (!bucketName || !distributionId) {
+    console.error('❌ Stack outputs BucketName / CloudFrontDistributionId are missing.');
+    console.error(`   Check the stack in the console: ${STACK_NAME} (${stack?.StackStatus})`);
+    process.exit(1);
+  }
+
   const s3 = new S3Client({ region: REGION });
   const files = getAllFiles(DIST_DIR);
 
-  console.log(`📤 Uploading ${files.length} production files to S3 (${bucketName})...`);
-  for (const file of files) {
+  console.log(
+    `📤 Uploading ${files.length} production files to S3 (${bucketName}) with concurrency ${UPLOAD_CONCURRENCY}...`
+  );
+
+  let uploaded = 0;
+  await mapWithConcurrency(files, UPLOAD_CONCURRENCY, async (file) => {
     const ext = path.extname(file.fullPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const isHtml = ext === '.html';
+    const cacheControl = cacheControlFor(file.key);
 
-    await s3.send(
-      new PutObjectCommand({
-        Bucket: bucketName,
-        Key: file.key,
-        Body: fs.readFileSync(file.fullPath),
-        ContentType: contentType,
-        CacheControl: isHtml
-          ? 'no-cache, no-store, must-revalidate'
-          : 'public, max-age=31536000, immutable',
-      })
-    );
-    console.log(`   ✓ ${file.key}`);
-  }
+    try {
+      await s3.send(
+        new PutObjectCommand({
+          Bucket: bucketName,
+          Key: file.key,
+          Body: fs.readFileSync(file.fullPath),
+          ContentType: contentType,
+          CacheControl: cacheControl,
+        })
+      );
+    } catch (err) {
+      err.message = `Failed to upload ${file.key}: ${err.message}`;
+      throw err;
+    }
+
+    uploaded += 1;
+    if (uploaded % 25 === 0 || uploaded === files.length) {
+      console.log(`   ✓ ${uploaded}/${files.length} files uploaded`);
+    }
+  });
+  console.log(`   ✓ All ${files.length} files uploaded`);
 
   const cf = new CloudFrontClient({ region: REGION });
   console.log(`⚡ Invalidating CloudFront edge cache (${distributionId})...`);

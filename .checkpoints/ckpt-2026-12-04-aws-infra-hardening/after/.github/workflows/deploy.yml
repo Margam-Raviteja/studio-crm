@@ -1,0 +1,63 @@
+name: Deploy LensPod Studio CRM to AWS S3 & CloudFront
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+# OIDC federation to AWS: no long-lived AWS access keys in repository secrets.
+permissions:
+  contents: read
+  id-token: write
+
+# Never let two deploys touch the same CloudFormation stack at once.
+concurrency:
+  group: deploy-aws-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html || { echo "::error::dist/index.html missing — build produced no output"; exit 1; }
+
+      # The `secrets` context is NOT available in a step-level `if:`, which is why
+      # the gate below uses repository *variables* instead.
+      - name: Configure AWS credentials (OIDC)
+        if: ${{ vars.AWS_ROLE_ARN != '' }}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+          role-session-name: gha-lenspod-${{ github.run_id }}
+          mask-aws-account-id: true
+
+      - name: Deploy to AWS S3 + CloudFront
+        if: ${{ vars.AWS_ROLE_ARN != '' }}
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION || 'ap-south-1' }}
+          AWS_STACK_NAME: ${{ vars.AWS_STACK_NAME || 'lenspod-studio-crm-prod' }}
+        run: node aws/deploy.mjs
+
+      - name: Deploy skipped (AWS_ROLE_ARN not configured)
+        if: ${{ vars.AWS_ROLE_ARN == '' }}
+        run: |
+          echo "::notice::Repository variable AWS_ROLE_ARN is not set — production build verified, AWS deploy skipped."

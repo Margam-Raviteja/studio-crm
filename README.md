@@ -63,6 +63,68 @@ npm run deploy:aws
 2. Provisions `aws/cloudformation-s3-cloudfront.yaml`:
    - Private S3 Bucket (`AES256` encrypted, all public access blocked)
    - CloudFront Origin Access Control (OAC)
-   - Global CloudFront CDN Distribution with HTTPS redirect, Brotli compression, and SPA routing (`403`/`404` → `/index.html`)
+   - Global CloudFront CDN Distribution with HTTPS-only, security headers (HSTS/CSP), Brotli compression, and SPA routing (`403`/`404` → `/index.html`)
 3. Uploads all assets with optimal `Cache-Control` headers
 4. Invalidates the CloudFront edge cache and outputs your live `https://dxxxxxx.cloudfront.net` URL.
+
+### GitHub Actions CI/CD (optional)
+
+`.github/workflows/deploy.yml` builds on every push to `main` and deploys when these repository
+**variables** are configured (Settings → Secrets and variables → Actions → **Variables**):
+
+| Variable         | Example                                              | Required       |
+| ---------------- | ---------------------------------------------------- | -------------- |
+| `AWS_ROLE_ARN`   | `arn:aws:iam::123456789012:role/github-lenspod-deploy` | to deploy      |
+| `AWS_REGION`     | `ap-south-1`                                          | no (`ap-south-1`) |
+| `AWS_STACK_NAME` | `lenspod-studio-crm-prod`                              | no             |
+
+Authentication uses **GitHub OIDC**, so no long-lived AWS access keys are stored. The IAM role must
+trust `token.actions.githubusercontent.com` for this repository and be allowed to call
+CloudFormation, S3, CloudFront, and STS. Without `AWS_ROLE_ARN` the workflow still runs `npm ci`
+and `npm run build` — it just skips the deploy step.
+
+---
+
+## 🩹 Checkpoint & rollback key
+
+A local, byte-for-byte snapshot of the AWS hardening change is kept so it can be reverted at any
+time — without relying on git history.
+
+| Key | Value |
+| --- | --- |
+| **Checkpoint ID** | `ckpt-2026-12-04-aws-infra-hardening` |
+| **Location** | `.checkpoints/ckpt-2026-12-04-aws-infra-hardening/` |
+| **Baseline commit** | `f19c043` |
+| **Manifest** | `.checkpoints/ckpt-2026-12-04-aws-infra-hardening/MANIFEST.md` |
+| **Contents** | `before/` (state at `f19c043`), `after/` (current), `before.sha256`, `after.sha256` |
+
+**Restore the pre-change state:**
+
+```bash
+CKPT=.checkpoints/ckpt-2026-12-04-aws-infra-hardening
+rsync -a "$CKPT/before/" ./
+rm -f .github/workflows/deploy.yml
+cd "$CKPT" && shasum -a 256 -c before.sha256
+```
+
+**Re-apply the hardened state:**
+
+```bash
+CKPT=.checkpoints/ckpt-2026-12-04-aws-infra-hardening
+rsync -a "$CKPT/after/" ./
+rm -f aws/github-actions-deploy.yml
+cd "$CKPT" && shasum -a 256 -c after.sha256
+```
+
+**Git-only equivalent (works from a clean clone):**
+
+```bash
+git checkout f19c043 -- README.md aws/cloudformation-s3-cloudfront.yaml \
+  aws/deploy.mjs aws/github-actions-deploy.yml
+rm -f .github/workflows/deploy.yml
+```
+
+Files covered: `README.md`, `aws/cloudformation-s3-cloudfront.yaml`, `aws/deploy.mjs`,
+`aws/github-actions-deploy.yml` (deleted by this change), `.github/workflows/deploy.yml` (added by
+this change). Full checksums and rationale: see `MANIFEST.md` in the checkpoint directory.
+
